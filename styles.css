@@ -150,9 +150,9 @@ p { margin: 0 0 1em; }
 }
 .brand__sub {
   display: block;
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
   white-space: nowrap;
@@ -261,8 +261,8 @@ p { margin: 0 0 1em; }
 }
 .hero__eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
 .hero h1 {
-  font-size: clamp(33px, 9.6vw, 72px);
-  max-width: 15ch;
+  font-size: clamp(32px, 8.2vw, 58px);
+  max-width: 21ch;
   text-wrap: balance;
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
@@ -290,14 +290,14 @@ p { margin: 0 0 1em; }
 .hero__review q {
   quotes: "\201C" "\201D";
   display: block;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.92);
 }
 .hero__review-by {
   display: block;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -350,7 +350,7 @@ p { margin: 0 0 1em; }
 }
 .svc__label svg { width: 15px; height: 15px; flex: none; }
 .svc__body h3 { font-size: 20px; margin-bottom: 8px; }
-.svc__body p { margin: 0; font-size: 15.5px; color: var(--muted); line-height: 1.6; }
+.svc__body p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; }
 
 /* ---------- About ---------- */
 .about__grid { display: grid; grid-template-columns: 1fr; gap: 30px; align-items: center; }
@@ -407,7 +407,7 @@ p { margin: 0 0 1em; }
 }
 .crew h3 { font-size: 18px; margin-bottom: 3px; }
 .crew .role {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -490,7 +490,7 @@ p { margin: 0 0 1em; }
 .info__icon svg { width: 18px; height: 18px; }
 .info b {
   display: block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -524,7 +524,7 @@ p { margin: 0 0 1em; }
 .footer__ttl {
   font-family: "Archivo", sans-serif;
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 14px;
@@ -537,7 +537,7 @@ p { margin: 0 0 1em; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-size: 13.5px;
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.5);
 }
 .footer__bottom a { color: rgba(255, 255, 255, 0.62); text-decoration: none; }
@@ -571,7 +571,7 @@ p { margin: 0 0 1em; }
 .prose { max-width: 76ch; }
 .prose h2 { font-size: clamp(22px, 5.2vw, 30px); margin: 38px 0 12px; }
 .prose h2:first-child { margin-top: 0; }
-.prose p, .prose li { color: #38415c; font-size: 16.5px; }
+.prose p, .prose li { color: #38415c; font-size: 16px; }
 .prose ul { padding-left: 20px; margin: 0 0 18px; }
 .prose li { margin-bottom: 8px; }
 .prose .updated { font-size: 14px; color: var(--muted); }
@@ -584,7 +584,7 @@ p { margin: 0 0 1em; }
   background: var(--paper);
 }
 .plant h3 { font-size: 19px; margin-bottom: 6px; }
-.plant p { margin: 0; font-size: 15.5px; color: var(--muted); }
+.plant p { margin: 0; font-size: 15px; color: var(--muted); }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
