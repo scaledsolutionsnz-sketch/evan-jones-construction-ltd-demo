@@ -1,17 +1,8 @@
-/* Evan Jones Construction Ltd — site script */
+/* Evan Jones Construction Ltd - site script */
 (function () {
   "use strict";
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---- Opening animation ---- */
-  function endIntro() {
-    document.body.classList.add("intro-done");
-  }
-  window.addEventListener("load", function () {
-    setTimeout(endIntro, reduced ? 0 : 1150);
-  });
-  setTimeout(endIntro, 3200); // safety net
 
   /* ---- Mobile menu ---- */
   var toggle = document.querySelector(".nav__toggle");
@@ -37,7 +28,26 @@
       slides[i].classList.remove("is-active");
       i = (i + 1) % slides.length;
       slides[i].classList.add("is-active");
-    }, 5500);
+    }, 6000);
+  }
+
+  /* ---- Hero review widget: real Google reviews, same set as the cards ---- */
+  var REVIEWS = [
+    { quote: "Great team and cannot do enough for you. Highly recommended.", by: "Mike Hill, on Google" },
+    { quote: "Mark was on time, polite and very efficient in the work he did. Pleasure to have work on the home.", by: "Kerry Goodall, on Google" }
+  ];
+  var revBody = document.getElementById("heroReviewBody");
+  if (revBody && REVIEWS.length > 1 && !reduced) {
+    var r = 0;
+    setInterval(function () {
+      revBody.classList.add("is-fading");
+      setTimeout(function () {
+        r = (r + 1) % REVIEWS.length;
+        revBody.querySelector("q").textContent = REVIEWS[r].quote;
+        revBody.querySelector(".hero__review-by").textContent = REVIEWS[r].by;
+        revBody.classList.remove("is-fading");
+      }, 450);
+    }, 6000);
   }
 
   /* ---- Reveal on scroll ---- */
