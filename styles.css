@@ -281,7 +281,7 @@ p { margin: 0 0 1em; }
   padding: 14px 18px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--r);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(10, 20, 38, 0.62);
   backdrop-filter: blur(9px);
   -webkit-backdrop-filter: blur(9px);
 }
@@ -292,7 +292,7 @@ p { margin: 0 0 1em; }
   display: block;
   font-size: 15px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.96);
 }
 .hero__review-by {
   display: block;
@@ -301,7 +301,7 @@ p { margin: 0 0 1em; }
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.78);
 }
 .hero__review-body { transition: opacity 0.45s ease; }
 .hero__review-body.is-fading { opacity: 0; }
