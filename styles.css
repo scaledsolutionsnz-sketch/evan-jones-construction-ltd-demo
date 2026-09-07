@@ -689,3 +689,40 @@ p { margin: 0 0 1em; }
 
 .faq-foot { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .faq-foot p { margin: 0; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-weight: 700; color: var(--ink); }
+
+/* ==========================================================================
+   Facebook post embeds
+   The plugin renders at a fixed pixel width, so it cannot reflow. The cards
+   sit at their natural 500px and get scaled down by script.js to whatever
+   width the column actually is, which keeps them sharp instead of clipped.
+   ========================================================================== */
+
+.fb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
+  justify-items: center;
+  align-items: start;
+}
+
+.fb-embed {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--paper);
+}
+
+.fb-embed iframe {
+  display: block;
+  border: 0;
+  transform-origin: top left;
+}
+
+/* Until the scaler runs, keep the frame inside its box rather than letting it
+   blow the page out sideways on a phone. */
+.fb-grid:not(.is-fitted) .fb-embed iframe { max-width: 100%; }
+
+.fb-foot { margin-top: 30px; }

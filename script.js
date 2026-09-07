@@ -91,3 +91,35 @@
   var y = document.getElementById("yr");
   if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* ---- Facebook embeds ----
+   The post plugin only renders at the pixel width you ask it for, so it cannot
+   be made fluid with CSS alone. Scale each frame to its column and set the
+   wrapper height to match, otherwise the card keeps its full 500px height and
+   leaves a gap underneath. */
+(function () {
+  var grid = document.querySelector('.fb-grid');
+  if (!grid) return;
+  var BASE = 500;
+  var cards = grid.querySelectorAll('.fb-embed');
+
+  function fit() {
+    cards.forEach(function (card) {
+      var frame = card.querySelector('iframe');
+      if (!frame) return;
+      var natural = parseInt(frame.getAttribute('height'), 10) || 700;
+      var scale = Math.min(1, card.clientWidth / BASE);
+      frame.style.transform = 'scale(' + scale + ')';
+      card.style.height = Math.round(natural * scale) + 'px';
+    });
+  }
+
+  grid.classList.add('is-fitted');
+  fit();
+
+  var t;
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(fit, 120);
+  });
+})();
