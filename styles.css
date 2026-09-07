@@ -645,3 +645,47 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ==========================================================================
+   FAQ
+   Native details/summary: keyboard and screen reader behaviour comes free,
+   and the answers sit in the DOM for Google whether or not they are open.
+   ========================================================================== */
+
+.faq-list { display: flex; flex-direction: column; gap: 10px; max-width: 900px; }
+
+.faq {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  border-left: 3px solid transparent;
+  transition: border-color .25s;
+}
+.faq[open] { border-left-color: var(--accent); }
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+  transition: color .2s;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:hover { color: var(--brand); }
+.faq summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+.faq summary svg { flex: none; width: 20px; height: 20px; color: var(--brand); transition: transform .3s; }
+.faq[open] summary svg { transform: rotate(180deg); }
+
+.faq__a { padding: 0 22px 20px; max-width: 72ch; }
+.faq__a p { margin: 0; color: var(--muted); }
+
+.faq-foot { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.faq-foot p { margin: 0; font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-weight: 700; color: var(--ink); }
