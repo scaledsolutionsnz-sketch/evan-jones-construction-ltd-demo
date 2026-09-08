@@ -103,14 +103,23 @@
   var BASE = 500;
   var cards = grid.querySelectorAll('.fb-embed');
 
+  /* Every card gets the height of the tallest post, so a short one does not
+     leave the row looking ragged. The extra sits as blank card below the
+     post rather than cropping anyone's photo off. */
+  var tallest = 0;
+  cards.forEach(function (card) {
+    var frame = card.querySelector('iframe');
+    if (!frame) return;
+    tallest = Math.max(tallest, parseInt(frame.getAttribute('height'), 10) || 700);
+  });
+
   function fit() {
     cards.forEach(function (card) {
       var frame = card.querySelector('iframe');
       if (!frame) return;
-      var natural = parseInt(frame.getAttribute('height'), 10) || 700;
       var scale = Math.min(1, card.clientWidth / BASE);
       frame.style.transform = 'scale(' + scale + ')';
-      card.style.height = Math.round(natural * scale) + 'px';
+      card.style.height = Math.round(tallest * scale) + 'px';
     });
   }
 
